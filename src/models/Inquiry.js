@@ -5,9 +5,9 @@ const inquirySchema = new mongoose.Schema(
     {
         name: { type: String, required: [true, "Name is required"], trim: true },
         email: { type: String, required: [true, "Email is required"], trim: true },
-        phone: { type: String, required: [true, "Phone is required"], trim: true }, // "number" from frontend
+        phone: { type: String, required: [true, "Phone is required"], trim: true },
         city: { type: String, trim: true, default: "" },
-        organization: { type: String, trim: true, default: "" }, // "organisation"
+        organization: { type: String, trim: true, default: "" },
         subject: { type: String, trim: true, default: "New Contact Inquiry" },
         message: { type: String, required: [true, "Message is required"], trim: true },
         status: { type: String, enum: ["New", "Read"], default: "New" },
@@ -15,6 +15,9 @@ const inquirySchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
+
+// Index to speed up admin listing
+inquirySchema.index({ createdAt: -1 });
 
 // Clean JSON
 inquirySchema.set("toJSON", {
