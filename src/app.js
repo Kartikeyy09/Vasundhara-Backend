@@ -22,6 +22,8 @@ import invoiceRoutes from "./routes/invoiceRoutes.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import galleryRoutes from "./routes/galleryRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -88,6 +90,8 @@ app.use("/api/invoices", invoiceRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+
+app.use("/api/gallery", galleryRoutes);
 // Centralized error handler (must be last)
 app.use(errorHandler);
 
