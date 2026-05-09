@@ -1,18 +1,14 @@
 import express from "express";
+
 const router = express.Router();
 
 // GET gallery data
-router.get("/", (req, res) => {a
+router.get("/", (req, res) => {
   res.json({
     heroSlides: [
       "/uploads/images/gallery1.jpg",
       "/uploads/images/gallery2.jpg"
     ],
-
-    beforeAfter: {
-      before: "/uploads/images/gallery1.jpg",
-      after: "/uploads/images/gallery6.jpg"
-    },
 
     featured: [
       {
